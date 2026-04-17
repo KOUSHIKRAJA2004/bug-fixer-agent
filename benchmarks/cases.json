@@ -1,0 +1,122 @@
+[
+  {
+    "title": "None equality bug 01",
+    "description": "Use identity check for None.",
+    "code_snippet": "def is_missing(x):\n    return x == None\n",
+    "failing_test": "from bug import is_missing\n\ndef test_none():\n    assert is_missing(None) is True\n    assert is_missing(0) is False\n"
+  },
+  {
+    "title": "None equality bug 02",
+    "description": "Use identity check for None.",
+    "code_snippet": "def is_blank(v):\n    return v != None and v == ''\n",
+    "failing_test": "from bug import is_blank\n\ndef test_blank():\n    assert is_blank('') is True\n    assert is_blank(None) is False\n"
+  },
+  {
+    "title": "Dict iteration bug 03",
+    "description": "Python3 compatibility for dict iteration.",
+    "code_snippet": "def to_pairs(d):\n    return [k for k, _ in d.iteritems()]\n",
+    "failing_test": "from bug import to_pairs\n\ndef test_pairs():\n    assert to_pairs({'a':1}) == ['a']\n"
+  },
+  {
+    "title": "Dict iteration bug 04",
+    "description": "Python3 compatibility for dict iteration.",
+    "code_snippet": "def values(d):\n    return [v for _, v in d.iteritems()]\n",
+    "failing_test": "from bug import values\n\ndef test_values():\n    assert values({'a':2}) == [2]\n"
+  },
+  {
+    "title": "None check bug 05",
+    "description": "Use identity check for None.",
+    "code_snippet": "def should_skip(x):\n    return x == None\n",
+    "failing_test": "from bug import should_skip\n\ndef test_skip():\n    assert should_skip(None)\n    assert not should_skip(5)\n"
+  },
+  {
+    "title": "None check bug 06",
+    "description": "Use identity check for None.",
+    "code_snippet": "def has_value(x):\n    return x != None\n",
+    "failing_test": "from bug import has_value\n\ndef test_value():\n    assert has_value(1)\n    assert not has_value(None)\n"
+  },
+  {
+    "title": "None check bug 07",
+    "description": "Use identity check for None.",
+    "code_snippet": "def fallback(x, d):\n    return d if x == None else x\n",
+    "failing_test": "from bug import fallback\n\ndef test_fallback():\n    assert fallback(None, 3) == 3\n    assert fallback(2, 3) == 2\n"
+  },
+  {
+    "title": "None check bug 08",
+    "description": "Use identity check for None.",
+    "code_snippet": "def bad_default(v):\n    if v == None:\n        return 'x'\n    return v\n",
+    "failing_test": "from bug import bad_default\n\ndef test_default():\n    assert bad_default(None) == 'x'\n    assert bad_default('y') == 'y'\n"
+  },
+  {
+    "title": "None check bug 09",
+    "description": "Use identity check for None.",
+    "code_snippet": "def empty_if_none(v):\n    return '' if v == None else str(v)\n",
+    "failing_test": "from bug import empty_if_none\n\ndef test_empty_if_none():\n    assert empty_if_none(None) == ''\n    assert empty_if_none(7) == '7'\n"
+  },
+  {
+    "title": "None check bug 10",
+    "description": "Use identity check for None.",
+    "code_snippet": "def is_set(v):\n    return v != None\n",
+    "failing_test": "from bug import is_set\n\ndef test_is_set():\n    assert is_set(0)\n    assert not is_set(None)\n"
+  },
+  {
+    "title": "None check bug 11",
+    "description": "Use identity check for None.",
+    "code_snippet": "def safe_len(v):\n    if v == None:\n        return 0\n    return len(v)\n",
+    "failing_test": "from bug import safe_len\n\ndef test_safe_len():\n    assert safe_len(None) == 0\n    assert safe_len('ab') == 2\n"
+  },
+  {
+    "title": "None check bug 12",
+    "description": "Use identity check for None.",
+    "code_snippet": "def to_int(v):\n    return 0 if v == None else int(v)\n",
+    "failing_test": "from bug import to_int\n\ndef test_to_int():\n    assert to_int(None) == 0\n    assert to_int('5') == 5\n"
+  },
+  {
+    "title": "Dict iteration bug 13",
+    "description": "Python3 compatibility for dict iteration.",
+    "code_snippet": "def keys_join(d):\n    return ','.join(sorted([k for k, _ in d.iteritems()]))\n",
+    "failing_test": "from bug import keys_join\n\ndef test_keys_join():\n    assert keys_join({'b':2,'a':1}) == 'a,b'\n"
+  },
+  {
+    "title": "Dict iteration bug 14",
+    "description": "Python3 compatibility for dict iteration.",
+    "code_snippet": "def sum_values(d):\n    s=0\n    for _, v in d.iteritems():\n        s += v\n    return s\n",
+    "failing_test": "from bug import sum_values\n\ndef test_sum_values():\n    assert sum_values({'a':1,'b':2}) == 3\n"
+  },
+  {
+    "title": "None check bug 15",
+    "description": "Use identity check for None.",
+    "code_snippet": "def normalize(v):\n    if v == None:\n        return []\n    return v\n",
+    "failing_test": "from bug import normalize\n\ndef test_normalize():\n    assert normalize(None) == []\n    assert normalize([1]) == [1]\n"
+  },
+  {
+    "title": "None check bug 16",
+    "description": "Use identity check for None.",
+    "code_snippet": "def pick(v, alt):\n    return alt if v == None else v\n",
+    "failing_test": "from bug import pick\n\ndef test_pick():\n    assert pick(None, 9) == 9\n    assert pick(2, 9) == 2\n"
+  },
+  {
+    "title": "None check bug 17",
+    "description": "Use identity check for None.",
+    "code_snippet": "def maybe_upper(v):\n    if v != None:\n        return v.upper()\n    return ''\n",
+    "failing_test": "from bug import maybe_upper\n\ndef test_maybe_upper():\n    assert maybe_upper('ab') == 'AB'\n    assert maybe_upper(None) == ''\n"
+  },
+  {
+    "title": "None check bug 18",
+    "description": "Use identity check for None.",
+    "code_snippet": "def bool_or_false(v):\n    if v == None:\n        return False\n    return bool(v)\n",
+    "failing_test": "from bug import bool_or_false\n\ndef test_bool_or_false():\n    assert bool_or_false(None) is False\n    assert bool_or_false(1) is True\n"
+  },
+  {
+    "title": "None check bug 19",
+    "description": "Use identity check for None.",
+    "code_snippet": "def wraps(v):\n    return {'x': v} if v != None else {}\n",
+    "failing_test": "from bug import wraps\n\ndef test_wraps():\n    assert wraps(None) == {}\n    assert wraps(2) == {'x':2}\n"
+  },
+  {
+    "title": "None check bug 20",
+    "description": "Use identity check for None.",
+    "code_snippet": "def increment(v):\n    if v == None:\n        return 0\n    return v + 1\n",
+    "failing_test": "from bug import increment\n\ndef test_increment():\n    assert increment(None) == 0\n    assert increment(4) == 5\n"
+  }
+]
